@@ -404,6 +404,24 @@ void ssd1315_draw_pixel(uint8_t x, uint8_t y, uint8_t on)
 	}
 }
 
+
+int ssd1315_draw_picture(const uint8_t *buf_map, uint16_t len)
+{
+	if (buf_map == NULL || len > SSD1315_BUF_SIZE) {
+	        return -1;
+	    }
+
+	if (ssd1315_wait_i2c_ready() != 0) {
+	        return -1;
+	}
+
+	    memcpy(&ssd1315_tx_frame[1], buf_map, len);
+	    return 0;
+}
+
+
+
+
 /**
  * @brief Push the entire 1024-byte framebuffer to the OLED's GDDRAM.
  *        Assumes Horizontal Addressing Mode (0x20, 0x00) was set in ssd1315_init().
