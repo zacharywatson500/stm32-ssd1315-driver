@@ -19,6 +19,7 @@
 #include <stdint.h>
 #include "zw_i2c.h"
 #include "SSD1315.h"
+#include "images.h"
 
 #if !defined(__SOFT_FP__) && defined(__ARM_FP)
   #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
@@ -29,11 +30,11 @@ int main(void)
 	i2c_init();
 	ssd1315_init();
 	ssd1315_clear_buffer();
-
-
-	for (uint8_t i = 0; i < 64; i++)
-	{
-		ssd1315_draw_pixel(i,i,1);
-	}
+	ssd1315_draw_picture(dominion_online,sizeof(dominion_online));
 	ssd1315_update_screen();
+
+	while(1)
+	{
+	}
+
 }
